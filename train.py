@@ -12,7 +12,7 @@ X_train, X_val, y_train, y_val = train_test_split(
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
 mlflow.set_experiment("week7-iris")
 
-max_depth = 4
+max_depth = 2
 with mlflow.start_run(run_name=f"depth-{max_depth}") as run:
     model = DecisionTreeClassifier(max_depth=max_depth, random_state=42)
     model.fit(X_train, y_train)
